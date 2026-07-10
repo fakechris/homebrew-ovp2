@@ -1,28 +1,23 @@
 class Ovp2 < Formula
   desc "OVP Next CLI"
   homepage "https://github.com/fakechris/obsidian_vault_pipeline"
-  version "0.23.0"
+  version "2.0.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v0.23.0/ovp-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "20fa2782cfbe1643a8242e97d9ba9dac4eaa1257680f03a6561eb8009073b229"
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v0.23.0/ovp-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "48bdb058728efe31a28d423bc8f8034290b1b416dbfecc472cc44ae89774e04e"
+      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.0.1/ovp-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "1195fe249b653e1988d32d546e2438058fdc041e240c27aff44dde37f98f7a5d"
     end
   end
   if OS.linux?
     if Hardware::CPU.intel?
-      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v0.23.0/ovp-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "e8fb8de48bc22a299223dfd59bbeff348b1d9ceb3602674d1c11618155c42e31"
+      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.0.1/ovp-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "bbc50a81b1166da029793eb9460d7a5f2fe6f0d7451be9757f5511b50b7e5e70"
     end
   end
-  license "MIT"
+  license any_of: ["MIT", "Apache-2.0"]
 
   BINARY_ALIASES = {
     "aarch64-apple-darwin": {},
-    "x86_64-apple-darwin": {},
     "x86_64-unknown-linux-gnu": {}
   }
 
@@ -43,9 +38,6 @@ class Ovp2 < Formula
 
   def install
     if OS.mac? && Hardware::CPU.arm?
-      bin.install "ovp2"
-    end
-    if OS.mac? && Hardware::CPU.intel?
       bin.install "ovp2"
     end
     if OS.linux? && Hardware::CPU.intel?

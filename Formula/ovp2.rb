@@ -1,23 +1,24 @@
 class Ovp2 < Formula
   desc "OVP Next CLI"
   homepage "https://github.com/fakechris/obsidian_vault_pipeline"
-  version "2.0.1"
+  version "2.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.0.1/ovp-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "1195fe249b653e1988d32d546e2438058fdc041e240c27aff44dde37f98f7a5d"
+      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.2.0/ovp-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "c4444ccf76a559239af12bfbdbc8c90028152157f05bd0549983e48ddf0f75ef"
     end
   end
   if OS.linux?
     if Hardware::CPU.intel?
-      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.0.1/ovp-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "bbc50a81b1166da029793eb9460d7a5f2fe6f0d7451be9757f5511b50b7e5e70"
+      url "https://github.com/fakechris/obsidian_vault_pipeline/releases/download/v2.2.0/ovp-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "a78d5172be066d99bde575170c8df54d8c2cd524357ca03a3ba4ee9b4eac8e62"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
 
   BINARY_ALIASES = {
     "aarch64-apple-darwin": {},
+    "x86_64-pc-windows-gnu": {},
     "x86_64-unknown-linux-gnu": {}
   }
 
